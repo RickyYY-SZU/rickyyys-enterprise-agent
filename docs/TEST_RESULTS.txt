@@ -1,0 +1,23 @@
+EnterpriseAgent 1.0.0 verification - 2026-12-04
+
+Test environment
+- Python 3.11 container with project runtime dependencies
+- In-memory Qdrant for integration tests
+- Local Hash Embedding + BM25 + RRF profile
+
+Automated tests
+..............................                                           [100%]
+26 passed in 2.00s
+
+Docker smoke verification
+- API and Qdrant containers reached healthy state with zero restarts.
+- GET /healthz returned status=ok, version=1.0.0, qdrant_ready=true.
+- GET / and /docs returned HTTP 200.
+- POST /api/search returned four relevant VPN sources.
+- POST /api/chat returned a grounded answer with four citations.
+- HITL flow verified: pending approval -> approved -> open ticket via approved-agent.
+- GET /api/evaluation and GET /api/traces returned persisted trajectory data.
+
+Not yet verified in this environment
+- Full BGE / reranker model-weight evaluation.
+- External OpenAI-compatible LLM integration.

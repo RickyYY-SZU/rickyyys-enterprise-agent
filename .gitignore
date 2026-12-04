@@ -19,7 +19,9 @@ build/
 .coverage
 htmlcov/
 
-# Downloaded model weights (fetched at runtime, not redistributed)
+# Runtime data and downloaded model weights
+data/*.db
+data/*.db-*
 models/
 .model-probe/
 
